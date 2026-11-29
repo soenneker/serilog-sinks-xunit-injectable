@@ -13,7 +13,7 @@
 <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
         <PackageReference Include="Soenneker.Tests.Benchmark" Version="11.0.251" />
         <PackageReference Include="Soenneker.Tests.HostedUnit" Version="11.0.392" />
-        <PackageReference Include="TUnit" Version="1.88.1" />
+        <PackageReference Include="TUnit" Version="1.88.2" />
     </ItemGroup>
 
     <ItemGroup>
