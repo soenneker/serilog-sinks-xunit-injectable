@@ -44,6 +44,6 @@
         <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.139" />
         <PackageReference Include="Soenneker.Atomics.ValueBools" Version="11.0.59" />
         <PackageReference Include="Soenneker.Utils.ReusableStringWriter" Version="11.0.43" />
-        <PackageReference Include="xunit.v3.extensibility.core" Version="4.0.3" />
+        <PackageReference Include="xunit.v3.extensibility.core" Version="4.0.4" />
     </ItemGroup>
 </Project>
