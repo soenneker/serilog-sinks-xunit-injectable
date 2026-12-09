@@ -40,7 +40,7 @@
 
     <ItemGroup>
         <PackageReference Include="Serilog" Version="4.4.2" />
-        <PackageReference Include="Soenneker.Extensions.Task" Version="11.0.146" />
+        <PackageReference Include="Soenneker.Extensions.Task" Version="11.0.147" />
         <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.140" />
         <PackageReference Include="Soenneker.Atomics.ValueBools" Version="11.0.59" />
         <PackageReference Include="Soenneker.Utils.ReusableStringWriter" Version="11.0.43" />
