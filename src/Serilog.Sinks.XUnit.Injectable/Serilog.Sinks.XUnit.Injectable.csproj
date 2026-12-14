@@ -41,9 +41,9 @@
 
     <ItemGroup>
         <PackageReference Include="Serilog" Version="4.4.2" />
-        <PackageReference Include="Soenneker.Extensions.Task" Version="11.0.149" />
+        <PackageReference Include="Soenneker.Extensions.Task" Version="11.0.150" />
         <PackageReference Include="Soenneker.Extensions.ValueTask" Version="11.0.141" />
-        <PackageReference Include="Soenneker.Atomics.ValueBools" Version="11.0.61" />
+        <PackageReference Include="Soenneker.Atomics.ValueBools" Version="11.0.62" />
         <PackageReference Include="Soenneker.Utils.ReusableStringWriter" Version="11.0.46" />
         <PackageReference Include="xunit.v3.extensibility.core" Version="4.0.4" />
     </ItemGroup>
