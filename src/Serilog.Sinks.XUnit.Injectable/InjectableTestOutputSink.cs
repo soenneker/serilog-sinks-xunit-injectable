@@ -28,7 +28,7 @@ public sealed class InjectableTestOutputSink : IInjectableTestOutputSink
         FullMode = BoundedChannelFullMode.Wait,
         AllowSynchronousContinuations = false
     });
-    private readonly Queue<LogEvent> _pending = new();
+    private Queue<LogEvent>? _pending;
     private readonly CancellationTokenSource _cts = new();
     private readonly Task _readerTask;
     private Target? _target;
@@ -52,10 +52,17 @@ public sealed class InjectableTestOutputSink : IInjectableTestOutputSink
             if (_completed)
                 return;
 
+            if (_target is not null && ReferenceEquals(_target.Helper, helper) && ReferenceEquals(_target.Sink, diagnosticSink))
+                return;
+
             _target = new Target(helper, diagnosticSink);
+            if (_pending is null)
+                return;
+
             // Only startup events are unassigned. A failed helper never creates a new backlog.
             while (_pending.TryDequeue(out LogEvent? evt))
                 _ch.Writer.TryWrite(new WorkItem(evt, _target));
+            _pending = null;
         }
     }
 
@@ -71,6 +78,7 @@ public sealed class InjectableTestOutputSink : IInjectableTestOutputSink
 
             if (_target is null)
             {
+                _pending ??= new Queue<LogEvent>();
                 if (_pending.Count < _backlogCap)
                     _pending.Enqueue(logEvent);
                 return;
@@ -86,13 +94,19 @@ public sealed class InjectableTestOutputSink : IInjectableTestOutputSink
         {
             _completed = true;
             _target = null;
-            _pending.Clear();
+            _pending = null;
             _ch.Writer.TryComplete();
         }
     }
 
     public async ValueTask FlushAsync()
     {
+        if (_ch.Reader.Completion.IsCompleted)
+        {
+            await _readerTask.ConfigureAwait(false);
+            return;
+        }
+
         var barrier = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         try
         {
