@@ -11,7 +11,7 @@
     <ItemGroup>
         <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
 <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
-        <PackageReference Include="Soenneker.Tests.Benchmark" Version="11.0.317" />
+        <PackageReference Include="Soenneker.Tests.Benchmark" Version="11.0.318" />
         <PackageReference Include="Soenneker.Tests.HostedUnit" Version="11.0.477" />
         <PackageReference Include="TUnit" Version="1.96.0" />
     </ItemGroup>
